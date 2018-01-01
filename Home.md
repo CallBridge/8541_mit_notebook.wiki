@@ -1,1 +1,1 @@
-Welcome to the 8541_mit_notebook wiki!
+Summary of unsw courses in Chinese, following the official knowledgepoints in course summaries.
