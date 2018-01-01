@@ -1,0 +1,222 @@
+Topic: Elementary data structures and algorithms in C - 数据结构和C语言基础知识
+0.这门课
+算法基础课。
+Pass: final 占比很重 50分, double pass(final+mid-term>=35 over 75)，所谓的你为党国流过血我不管，说到底还是要手下见真章的课。
+语言基于C语言，像我一样不懂指针的朋友就可能有点头疼了，如何deep copy?能不能free掉动态内存？不过后面的笔记有一个指针基本功大法，是完全来源于课程的。
+1. Why C? C语言的小故事
+C和Unix有纠缠不清的往事。
+C语言脱胎自B语言。
+C语言给众多操作系统提供了实现基础和底层支持。
+C语言有无可比拟的操作自由度...前提是你不会把内存搞砸。
+目前我们说C语言主要指ANSI C,American National Standards Institute(ANSI)在1983年指定标准规范出来的C语言。
+2.C语言基础语法
+  1.一个完整的C语言程序demo
+     <pre><code>#include <stdio.h>
+
+int f(int m, int n) {
+
+   while (m != n) {
+      if (m > n) {
+	 m = m-n;
+      } else {
+	 n = n-m;
+      }
+   }
+   return m;
+}
+
+int main(void) {
+
+   printf("%d\n", f(30,18));
+   return 0;
+}</code></pre>
+分析一下这个程序：
+<pre><code>#include <stdio.h></code></pre>
+头文件，可以来源于系统built-in库，也可以来源于玩家自定义。
+来源于系统built-in的最常见的header file 及 简单说明：
+1. <stdio.h>
+stdio= standard input/output 标准输入流、输出流
+要用到printf()/ scanf()/file stream operations，就会用到这个头文件。
+可谓是有病治病，无病强身。
+2. <stdlib.h>
+功能函数，主要用于伪随机数和动态内存分配。
+3. <assert.h>
+断言操作，也就是通过语法逻辑判断一个表达式是不是真，如果非真，那么报错。
+这个操作可以自由的解决很多C语言报错机制涉及不到的case。
+4. <time.h>
+时间函数，提供给你各种时间相关的数据，localtime，timestamp等。
+5. <math.h>
+补充的数学处理函数，包含三角函数（e.g. sin()）、指数和对数函数（exp/log）、幂函数(pow(x,y),其中x为底)、向上/向下取整等。
+6. <string.h>
+并不是提供一个string的数据结构，而是进行copy/compare之类的操作
+7. <ctype.h>
+字符处理函数， 针对char
+分两类，第一类判断类型：int isdigit(c) 第二类进行ASCii基本判断和加减：int tolower(int c)
+
+<pre><code>int f(int m, int n){...}</code></pre>
+一个自定义函数。
+函数返回值：在这个例子里是int，如果不是void（空）的返回值类型，那么在函数末尾一定要加return type，这是一个好习惯
+函数参数：(int m, int n)
+参数由明确的类型，参数的值来源于函数输入。
+不论调用与否,函数的语法错误都会被scan出来，compiler不同于interpreter, compiler是整体编译，而不是按行解释。
+<pre><code>int main(void) {...}</code></pre>
+main函数在整个project里只能有一个，因为他是整个程序的入口。
+如果有两个main函数，那么程序便无法执行。
+int： int是返回值类型，这个返回值是给系统的（嗯，C语言的确是很贴合操作系统层级的一门底层语言）
+void不返回值在一些编译器下可行，但可惜不是gcc。
+EXIT_SUCCESS是系统预留的返回值类型，他的值是0.
+所以return EXIT_SUCCESS；和return 0；等价
+如果使用EXIT_SUCCESS；无效的话，那么就用return 0;
+因为C语言是和操作系统环境息息相关的语言，所以推荐使用return 0;
+表示程序的顺利执行。
+ 2.又一个简单地C程序demo: InsetionSort
+<pre><code>#include <stdio.h>
+
+#define SIZE 6
+
+void insertionSort(int array[], int n) {
+   int i;
+   for (i = 1; i < n; i++) {
+      int element = array[i];                 // for this element ...
+      int j = i-1;
+      while (j >= 0 && array[j] > element) {  // ... work down the ordered list       
+         array[j+1] = array[j];               // ... moving elements up
+         j--;
+      }
+      array[j+1] = element;                   // and insert in correct position
+   }
+}
+
+int main(void) {
+   int numbers[SIZE] = { 3, 6, 5, 2, 4, 1 };
+   int i;
+   
+   insertionSort(numbers, SIZE);
+   for (i = 0; i < SIZE; i++)
+      printf("%d\n", numbers[i]);
+
+   return 0;
+}
+</code></pre>
+1.#define SIZE 6
+预定义 symbolic constant
+这是global constant也是预编译的definition
+这样的定义会在编译前就被读取，在编译时所有名为SIZE的字符都会被视作6来执行
+这样的定义并没有type可言，所以我可以char c = SIZE; 也可以 int i = SIZE;
+2.int array[]
+作为函数参数，数组类型的参数显然比较特殊。
+因为尽管还没用到指针，数组类型的参数，其实质是传递了一个address,也就是首地址。
+作为传递地址而不是值的function parameter,它会实质性的改变输入参数的值，而不是在memory stack里自定义function的namespace里进行操作。
+举个栗子：
+<pre><code>#include  <stdio.h>
+
+void swap(int arr[]){
+    arr[3]=998;
+}
+
+int main(void)
+{
+    int a[] = {1,2,3,4};
+    swap(a);
+    printf("%d\n",a[3]);
+    return 0;
+}</code></pre>
+这个程序的运行结果是998.
+
+3.常见C语言操作符列表
+= 赋值
+== 相等
+&& 与
+|| 或
+& 按位与
+| 按位或
+a++;自加
+++a;自加
+!a;非
+a>b
+a<b
+a>=b
+a<=b
+conditional operation 条件操作（选择分支）
+<pre><code>
+if (expression) {
+   some statements1;
+} else if(expression){
+   some statements2;
+} else {
+   some statements3;
+}
+</code></pre> 
+Loops 循环
+while(condition){expression}
+for(init define; end condition; development expression){
+  //操作
+}
+do{
+ expression...
+}while(condition);
+这样的loop至少执行一次
+
+另外，作为一门丧心病狂的语言，主流编程语言的起源，C语言有一个著名的混乱代码大赛，感兴趣的可以了解一下，作为杂谈了。
+<pre><code>                                           extern int
+                                                       errno
+                                                         ;char
+                                                            grrr
+                             ;main(                           r,
+  argv, argc )            int    argc                           ,
+   r        ;           char *argv[];{int                     P( );
+#define x  int i,       j,cc[4];printf("      choo choo\n"     ) ;
+x  ;if    (P(  !        i              )        |  cc[  !      j ]
+&  P(j    )>2  ?        j              :        i  ){*  argv[i++ +!-i]
+;              for    (i=              0;;    i++                   );
+_exit(argv[argc- 2    / cc[1*argc]|-1<4 ]    ) ;printf("%d",P(""));}}
+  P  (    a  )   char a   ;  {    a  ;   while(    a  >      "  B   "
+  /* -    by E            ricM    arsh             all-      */);    }</code></pre>
+因为C，Java, C++, C# 等很多语言以分号结尾，不同于python等语言对indentation的要求。
+
+4.Basic Data structure
+char, int, float, double
+char 1 byte, int 4 byte, float 4 bytes, double 8 bytes
+long不是类型，而是prefix, long age 4 bytes, long long ago 8 bytes
+然而long long ago 实际上是 long long int ago， long age 实际上是 long int age
+
+5.Array
+Array Intialisation
+<pre><code>char s[6]   = {'h', 'e', 'l', 'l', 'o', '\0'};
+
+char t[6]   = "hello";
+
+int fib[20] = {1, 1};
+
+int vec[]   = {5, 4, 3, 2, 1};</code></pre>
+multi-demensional array
+float q[][] = {
+   { 0.5, 2.7 },
+   { 3.1, 0.1 }
+};
+6.自定义数据类型
+typedef ExistingDataType NewTypeName;
+e.g. typedef int Boolean;
+结构体
+typedef struct n{
+    int val;
+    struct n *prev;
+    struct n *next;
+}Node;
+
+结构体的其他玩法：
+1.static
+typedef static struct{
+   ...
+}NodeT;
+这种写法直接匿名就好了，因为static是会静态加载，也就是在编译前就被编译器提取并且加载。
+2.匿名
+typedef struct{
+  ...
+}NodeT;
+这样写在global环境下不能被调用（执行顺序问题）
+匿名结构体一定要有typedef,举个栗子，小明的小名叫小小明，我们只能叫他小明或者小小明，但现在我禁止你叫他小明或者小名，那么你还能怎么称呼他呢？
+不能称呼他了。
+有点绕，呵呵。
+
+观众朋友们,今天的新闻就播送到这儿,谢谢收看。
