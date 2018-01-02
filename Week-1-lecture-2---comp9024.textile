@@ -33,7 +33,7 @@ compiler编译器，它的作用是把源码转化为可执行文件。
 这个“可执行文件”通常是机器码(machine code)或者字节码(byte code)。
 Gnu C compiler(gcc)
 1.支持source-to-source转换（预编译）
-2.source code -> object code(汇编代码) -> target executable code（可执行文件）
+2.source code > object code(汇编代码) > target executable code（可执行文件）
 基本命令： gcc -c Stack.c ---得到了Stack.o
           gcc -c bracket.c ---得到了bracket.o
           gcc test.c -o test ---一步到位，从source code得到了名为test的可执行文件
@@ -50,6 +50,47 @@ target: source1 source2 ...
 e.g.
 game: main.o graphics.o world.o
      gcc -o game main.o graphics.o world.o
+[未完待续]
 7.pointer
+   pointer指针是一种存储别的变量的地址的特殊变量类型
+   指针也会占用内存，就像别的变量一样。
+   单个指针所占用的内存大小是：
+    1.16 bits system 2 bytes
+    2.32 bits system 4 bytes
+    3.64 bits system 8 bytes
+   指针的一些用法：
+example 1：
+<pre><code>int main(){
+ int *ptr1,*ptr2;
+ int i=10, j=20;
+ ptr1=&i;
+ ptr2=&j;
+ *ptr1=*ptr1+*ptr2;
+ ptr2=ptr1;
+ *ptr2=2*(*ptr2);
+ printf("Val: %d",*ptr1+*ptr2);
+ return 0;
+}</code></pre>
+这个程序的运行结果是：120
+ *ptr1=*ptr1+*ptr2;//i=*ptr1=10+20=30;
+ ptr2=ptr1;//ptr2=&i;
+ *ptr2=2*(*ptr2);//i=*ptr2=30*2=60
+ 60+60=120
+example 2:
+ <pre><code>void swap(int *p, int *q){
+ int temp = *p;
+ *p=*q;
+ *q=temp;
+}
+
+int main(){
+ int a =5, b = 7;
+ swap(&a, &b);
+ printf("a = %d, b = %d\n",a, b);
+ return 0;
+}</code></pre>
+a,b的值会被交换
+example 3:
+
    numeral system
 8.memory
