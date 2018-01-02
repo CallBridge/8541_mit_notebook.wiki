@@ -1,0 +1,70 @@
+Topic: Dynamic Data Structure
+1.Memory内存
+char ... 1 byte
+int, float ... 4 bytes
+double ... 8 bytes
+any_type * ... 4 bytes
+(all of the memory size on 32 bits computer)
+!https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week02a/Pic/memory.png(C memory)!
+执行C程序占用的内存可分为以下4类：
+Code 固定大小、只读存储区
+ 包含程序的机器码指令
+Global Data 固定大小、可读可写的内存区域
+ 包含global级的变量和固定字符串
+heap 非常大，可读可写的内存区域
+ 包含手动分配的所有内存空间
+stack 系统动态分配的数据（函数的local variables）
+ 由一个个整体空间的形式存入，单个空间代表一个函数和他的namespace
+
+2.Dynamic Memory Allocation 动态内存分配
+目前为止，我们考虑的静态内存分配1.所有对象都在运行时完全的被定义2.所有对象的size编译器都知道
+e.g.
+int x;
+char *p;
+typedef struct {float x; float y;}Point;
+Point p;
+char s[20];
+
+Dynamic Memory Allocation 动态内存分配
+e.g.
+char name[MAXNAME];
+动态内存分配的size通常比我们需要的大一点，是我们通过输入而决定的。
+e.g.1
+<pre><code>#define MAXELEMS 1000
+
+// how many elements in the vector
+int numberOfElems;
+scanf("%d", &numberOfElems);
+assert(numberOfElems <= MAXELEMS);
+
+// declare vector and fill with user input
+int i, vector[MAXELEMS];
+for (i = 0; i < numberOfElems; i++)
+   scanf("%d", &vector[i]);</code></pre>
+e.g.2
+<pre><code>// how many elements in the vector
+int numberOfElems;
+scanf("%d", &numberOfElems);
+
+// declare vector and fill with user input
+int i, vector[numberOfElems];
+for (i = 0; i < numberOfElems; i++)
+   scanf("%d", &vector[i]);
+</code></pre>
+Let user input the size he/she may need.
+e.g.3
+<pre><code>//how many elements in the vector
+int numberOfElems;
+scanf("%d", &numberOfElems);
+
+//declare vector and fill with user input
+int i, *vector;
+size_t numberOfBytes;
+numberOfBytes = numberOfElems * sizeof(int);
+
+vector=malloc(numberOfBytes);
+assert(vector!=NULL);
+
+for(i=0;i<numberOfElems;i++){
+ scanf("%d", &vector[i]);
+}</code></pre>
