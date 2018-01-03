@@ -1,6 +1,8 @@
 Topic: Abstract Data Objects and Types - 抽象数据对象和数据类型
 1.Abstract Data Type
-Data type 是 1.取值集合2.取值集合的操作集合
+Data type 是 
+ 1.取值集合
+ 2.取值集合的操作集合
 解析：取值集合是说一个Data type包含一个或多个value
       取值集合的操作集合是说Data type可以包含一个对自身取值集合的操作
       比方说Stack的pop和push，LinkedList的next，doubleLinkedList的previous和next
@@ -12,7 +14,10 @@ ADT interface 提供了1.用户视角的一个data type2.所有操作的prototyp
       实例(testcase)就可以实现。
       除了继承，interface的另一个重要性质是“封装”。即在外部看不到interface的内部实现，人们只能够知道这个函数的功能，而不能知道他的具体的实现用了哪些变量，如何调用内存等细节。
 2.Collections
-常规的ADTs1.由一个取值集合组成2.数据集合里的每一个item可以是一个简单数据类型，也可以是另一个ADT3.这些items通常有一个唯一标识符
+常规的ADTs
+ 1.由一个取值集合组成
+ 2.数据集合里的每一个item可以是一个简单数据类型，也可以是另一个ADT
+ 3.这些items通常有一个唯一标识符
 解析： 比方说LinkedList，他的每一个数据类型是一个Node，而Node的数据类型可以是int，也可以是char[]等，所以说ADT之间可以嵌套，但不能相
        互嵌套。
 3.ADT和ADO
@@ -24,10 +29,12 @@ ADO = Abstract Data Object
 ADO通常可以用static数据类型来进行处理，所有的操作也不必传入client参数，因为它只有一个object嘛。
 而由于static的数据类型的item不能用动态的ADT，而item的数据类型一定是ADT不是ADO（试想一个list里的node，你赋值一次，上一次的值就被顶掉了，这list还能用吗），ADO的使用其实是有局限的，故此面向对象里的单例模式实际上也是对ADT的封装而已。
 ADO的实际应用相对少了很多。
+
 4.Stack
 Stack是一个LIFO的数据结构，也就是Last In, First out(最后进入的item最先出去)
 Stack在IT界常被使用，比如bracket matching，就是通过“压栈法”来做到的。
 比如数据的反转，一种o(n)的操作就是通过stack和queue的“相互倾倒”来实现的，当然，一切大量使用ADT的方法都是空间换时间的方法。
+
 5.Complier
 compiler编译器，它的作用是把源码转化为可执行文件。
 这个“可执行文件”通常是机器码(machine code)或者字节码(byte code)。
@@ -49,9 +56,34 @@ target: source1 source2 ...
         commands to build target from sources
 e.g.
 game: main.o graphics.o world.o
-     gcc -o game main.o graphics.o world.o
-[未完待续]
+     gcc -o game main.o graphics.o world.o 
+（output game using main.o graphics.o world.o）
+
+在这个例子中 game dependent on main graphics world
+makefile比较智能，当我们修改1个文件，其他依赖于它的所有文件都会得到更新，当然我们需要recompile一下
+<pre><code>game : main.o graphics.o world.o
+	gcc -o game main.o graphics.o world.o
+
+main.o : main.c graphics.h world.h
+	gcc -Wall -Werror -c main.c
+
+graphics.o : graphics.c world.h 
+	gcc -Wall -Werror -c graphics.c
+
+world.o : world.c
+	gcc -Wall -Werror -c world.c</code></pre>
+以上是完整版
+target（game,main.o,...）和gcc action都需要另起一行，gcc action开头必须留空格
+
+
 7.pointer
+   numeral system
+   Decimal & Binary & hexadecimal
+   数的进制是一个重要的概念，10进制中100=10*10，2进制中100=10*2=2*1*2=4, 16进制中100=16*10=16*16*1=256
+   计算机内存是线性化的，每个内存单元都有自己的numeral identification.
+   如ox0000 - oxffff
+   通过进制的方式，我们可以用有限个值表达大小任意的数
+   
    pointer指针是一种存储别的变量的地址的特殊变量类型
    指针也会占用内存，就像别的变量一样。
    单个指针所占用的内存大小是：
@@ -59,7 +91,7 @@ game: main.o graphics.o world.o
     2.32 bits system 4 bytes
     3.64 bits system 8 bytes
    指针的一些用法：
-example 1：
+example 1 指针和它对应的值：
 <pre><code>int main(){
  int *ptr1,*ptr2;
  int i=10, j=20;
@@ -76,7 +108,7 @@ example 1：
  ptr2=ptr1;//ptr2=&i;
  *ptr2=2*(*ptr2);//i=*ptr2=30*2=60
  60+60=120
-example 2:
+example 2 用指针在函数中改变变量的值:
  <pre><code>void swap(int *p, int *q){
  int temp = *p;
  *p=*q;
@@ -90,7 +122,22 @@ int main(){
  return 0;
 }</code></pre>
 a,b的值会被交换
-example 3:
+example 3 在函数中改变指针的值:
+<pre><code>void swap_ptr(int **p){
+ *p=998;
+}
 
-   numeral system
-8.memory
+int main(){
+ int *p=9;
+ swap_ptr(&p);
+ printf("%d\n",p);
+ return 0;
+}</code></pre>
+example 4 遍历同质化数据集合(homogenizational collections)：
+<pre><code>int a[6];
+int *p = &a[0];
+while(p<=&a[5]){
+ printf("%2d ",*p);
+ p++;
+}</code></pre>
+p++是直接根据sizeof(element)加了一个单位的element长度，跳到了下一个单位。
