@@ -34,22 +34,22 @@ int main(void) {
 <pre><code>#include <stdio.h></code></pre>
 头文件，可以来源于系统built-in库，也可以来源于玩家自定义。
 来源于系统built-in的最常见的header file 及 简单说明：
-1. <stdio.h>
+1. stdio.h
 stdio= standard input/output 标准输入流、输出流
 要用到printf()/ scanf()/file stream operations，就会用到这个头文件。
 可谓是有病治病，无病强身。
-2. <stdlib.h>
+2. stdlib.h
 功能函数，主要用于伪随机数和动态内存分配。
-3. <assert.h>
+3. assert.h
 断言操作，也就是通过语法逻辑判断一个表达式是不是真，如果非真，那么报错。
 这个操作可以自由的解决很多C语言报错机制涉及不到的case。
-4. <time.h>
+4. time.h
 时间函数，提供给你各种时间相关的数据，localtime，timestamp等。
-5. <math.h>
+5. math.h
 补充的数学处理函数，包含三角函数（e.g. sin()）、指数和对数函数（exp/log）、幂函数(pow(x,y),其中x为底)、向上/向下取整等。
-6. <string.h>
+6. string.h
 并不是提供一个string的数据结构，而是进行copy/compare之类的操作
-7. <ctype.h>
+7. ctype.h
 字符处理函数， 针对char
 分两类，第一类判断类型：int isdigit(c) 第二类进行ASCii基本判断和加减：int tolower(int c)
 
