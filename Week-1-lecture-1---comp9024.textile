@@ -182,10 +182,9 @@ long不是类型，而是prefix, long age 4 bytes, long long ago 8 bytes
 
 5.Array
 Array Intialisation
-<pre><code>char s[6]   = {'h', 'e', 'l', 'l', 'o', '\0'};
-
+<pre><code>
+char s[6]   = {'h', 'e', 'l', 'l', 'o', '\0'};
 char t[6]   = "hello";
-
 int fib[20] = {1, 1};
 
 int vec[]   = {5, 4, 3, 2, 1};</code></pre>
