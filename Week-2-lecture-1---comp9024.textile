@@ -52,19 +52,24 @@ for (i = 0; i < numberOfElems; i++)
    scanf("%d", &vector[i]);
 </code></pre>
 Let user input the size he/she may need.
-e.g.3
-<pre><code>//how many elements in the vector
-int numberOfElems;
-scanf("%d", &numberOfElems);
 
-//declare vector and fill with user input
-int i, *vector;
-size_t numberOfBytes;
-numberOfBytes = numberOfElems * sizeof(int);
-
-vector=malloc(numberOfBytes);
-assert(vector!=NULL);
-
-for(i=0;i<numberOfElems;i++){
- scanf("%d", &vector[i]);
-}</code></pre>
+!https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week02a/Pic/malloc1.png(malloc_presentation)!
+3.Memory Management
+内存管理实际上可以精炼为以下流程：
+1.分配
+2.使用
+3.释放
+<pre><code>
+int len_of_name = 20;
+//step 1
+char *name = malloc(sizeof(char) * len_of_name);
+//step 2
+name = "998抱回家";
+printf("%s",name);
+//step 3
+free(name);
+</code></pre>
+没有free掉内存会导致memory leak.
+4.ADT
+ADT我觉得没必要再啰嗦了，原理请参考week1里对ADT的说明，实际例子请参考week1b的stack ADT的例子。
+上课着重讲的ADT是double-linked-list，这个ADT由于时间关系我还不能把代码贴出来，之后会补充。
