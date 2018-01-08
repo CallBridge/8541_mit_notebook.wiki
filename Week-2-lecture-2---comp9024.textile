@@ -76,8 +76,49 @@ for loop like(int i=1;i<n-1;i++)，一共执行n-1次,assign value n-1 次， �
 |  end for
  5.|  return currentMax                 1
 return 这一步也要算1个单位时间
+6.Big-Oh Notation
+最高阶去掉系数，只留数量级。
+7.Asymptotic Analysis 渐进分析
+prefixAverages1(X):
+|  Input  array X of n integers
+|  Output array A of prefix averages of X
+|
+|  for all i=0..n-1 do          O(n)
+|  |  s=X[0]                    O(n)
+|  |  for all j=1..i do         O(n2)
+|  |     s=s+X[j]               O(n2)
+|  |  end for
+|  |  A[i]=s/(i+1)              O(n)
+|  end for
+|  return A                     O(1)
+加在一起再做一次数量级保留，就是big-oh
+8.Relatives of Big-Oh
+big-Omega 渐进下界
+ f(n) is Ω(g(n)) if there is a constant c > 0 and an integer constant n0 ≥ 1 such that
+ f(n) ≥ c·g(n)    ∀n ≥ n0
+big-Theta 渐进精确界
+ f(n) is Θ(g(n)) if there are constants c',c'' > 0 and an integer constant n0 ≥ 1 such that
+ c'·g(n) ≤ f(n) ≤ c''·g(n)    ∀n ≥ n0
 
-?.generic泛型
+f(n) is O(g(n)) if f(n) is asymptotically less than or equal to g(n)
+f(n) is Ω(g(n)) if f(n) is asymptotically greater than or equal to g(n)
+f(n) is Θ(g(n)) if f(n) is asymptotically equal to g(n)
+Example：
+ ¼n2 is Ω(n2)
+ need c > 0 and n0 ≥ 1 such that ¼n2 ≥ c·n2 for n≥n0
+ let c=¼ and n0=1
+ ¼n2 is Ω(n)
+ need c > 0 and n0 ≥ 1 such that ¼n2 ≥ c·n for n≥n0
+ let c=1 and n0=2
+ ¼n2 is Θ(n2)
+ since ¼n2 is in Ω(n2) and O(n2)
+9.Complexity Classes
+Problems in computer science
+ 1.some have polynomial worst-case performance 多项式级(e.g. n^2)
+ 2.some have exponential worst-case performance 指数级(e.g. 2^n)
+10.Generate and Test
+Remain here.
+Extera:generic泛型
 pre-knowledge:
 pointer to function
 analysis:
