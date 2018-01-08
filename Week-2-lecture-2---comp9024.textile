@@ -1,0 +1,87 @@
+1.Runnning Time
+An algorithm is a step-by-step procedure.
+ 1.for solving problems
+ 2.in a finite amount of time
+Most Algorithm map input to output
+ 1.running type typically grows with input size
+ 2.average time often difficult to determine
+ 3.focus on worst case running time(1.easier to analysis2.crucial to application)
+一般的算法都是将输入转化为输出的代码段，这样的代码段的平均时间消耗很难预测（当然我们可以通过抽样法来获得）
+所以我们通常都是考虑最长运行时间，这样的时间有实际的价值，而且容易预测。
+2.Emprical Analysis
+ 1.Write program that implements an algorithm
+ 2.Run program with inputs of varying size and composition
+ 3.Measure the actual running time
+ 4.Plot the results
+!https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week02b/Pic/experimental.png(emprical analysis)!
+简单地说，就是秒点测绘，这样的操作通常需要我们对函数的scale有一个预测。
+这是一种根据分部概率来绘图的利用运行结果抽样的方法。
+Limitations:
+  1.requires to implement the algorithm, which may be difficult需要先实现算法
+  2.results may not be indicative of running time on other inputs运行结果可能受input的影响
+  3.same hardware and operating system must be used in order to compare two algorithms运行结果可能受硬件的影响
+3.Theoretical Analysis
+重点，这是用high-level description(pseudocode)来代替实际实现的、以pseudocode量化分析的分析法。
+Example: Find maximal element in an array
+
+arrayMax(A):
+|  Input  array A of n integers
+|  Output maximum element of A
+|
+|  currentMax=A[0]
+|  for all i=1..n-1 do
+|  |  if A[i]>currentMax then
+|  |     currentMax=A[i]
+|  |  end if
+|  end for
+|  return currentMax
+分析：
+ 1.伪代码有函数名、Input说明和Output说明（Function Declaration）
+  f(arguments):
+    Input ...
+    Output ...
+
+ 2.这里的伪代码语法是old-styled的写法
+    比方说if要end if, for do end for.一个流程是要扩过来的，这样就避免了伪代码没有严格语法缩进要求时表意不清的情况
+ 3.Control flow
+  if … then … [else] … end if
+  while .. do … end while 
+  repeat … until 
+  for [all][each] .. do … end for
+4.RAM(Random Access Machine)
+CPU的工作原理，每次accessing memory都要消耗CPU time.
+5.Counting Primitive Operations
+arrayMax(A):
+|  Input  array A of n integers
+|  Output maximum element of A
+|
+|  currentMax=A[0]                   1
+|  for all i=1..n-1 do               n+(n-1)
+|  |  if A[i]>currentMax then        2(n-1)
+|  |     currentMax=A[i]             n-1
+|  |  end if
+|  end for
+|  return currentMax                 1
+                                     -------
+                             Total   5n-2
+ 1.|  currentMax=A[0]                   1
+assign value cost time unit 1.
+ 2.|  for all i=1..n-1 do               n+(n-1)
+for loop like(int i=1;i<n-1;i++)，一共执行n-1次,assign value n-1 次， 判断 n 次， 总共time cost为n+(n-1)
+ 3.|  |  if A[i]>currentMax then        2(n-1)
+在(n-1)次循环中，这一步1.get A[i]2.comparation，总共就是2*（n-1）
+ 4.|  |     currentMax=A[i]             n-1
+略
+|  |  end if
+|  end for
+ 5.|  return currentMax                 1
+return 这一步也要算1个单位时间
+
+?.generic泛型
+pre-knowledge:
+pointer to function
+analysis:
+int        (*fp)            (int,int)
+ret_type   function_pointer arguments
+so this shall be written as:
+int (*fp)(int,int);
