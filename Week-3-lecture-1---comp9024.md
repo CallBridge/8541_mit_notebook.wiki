@@ -25,4 +25,34 @@ The ratio E/V is very considerably.这决定了graph的复杂程度，也是vert
 if E is closer to V, the graph is **sparse**<br>
 Example: web pages and hyperlinks<br>
 这可能会影响到graph data structure的选取和对graph操作的算法选取<br>
-<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+For an edge e that connects vertices v and w<br>
+v and w are adjacent   (neighbours)<br>
+e is incident on both v and w<br>
+Degree of a vertex v<br>
+number of edges incident on e<br>
+Synonyms:<br>
+vertex = node,   edge = arc = link   (Note: some people use arc for directed edges)<br>
+连接v,w两节点的边是两节点v,w上的incident.<br>
+Degree是这个节点上的incident的个数。<br>
+vertex又称为node, edge又称为arc或者link<br>
+Path:A sequence of vertices where each of vertex has an edge to its prodecessor<br>
+Cycle:A path where last vertex in path is same as first vertex in path.<br>
+Path是联通的节点，Cycle是首尾相接的path.<br>
+Connected graph 连通图<br>
+there is a path from each vertex to every other vertex<br>
+***if a graph is not connected, it has ≥2 connected components***<br>
+Complete graph KV完全图<br>
+there is an edge from each vertex to every other vertex<br>
+in a complete graph, E = V(V-1)/2<br>
+连通图里的每个节点都有路径可以到图中的其它任何节点<br>
+完全图的每个节点都可以直接的与图中其他任何节点相连。<br>
+E=V(V-1)/2<br>
+Tree: connected (sub)graph with no cycles<br>
+Spanning tree: tree containing all vertices<br>
+Clique: complete subgraph<br>
+Tree:无环连通图<br>
+Spanning tree：持有所有节点的tree<br>
+Clique:完全子图<br>
+![graphs](https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week03a/Pic/graph2.png)<br>
+Graph Representation<br>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
