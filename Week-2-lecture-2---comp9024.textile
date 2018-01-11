@@ -55,7 +55,7 @@ arrayMax(A):
 |  Input  array A of n integers
 |  Output maximum element of A
 |
-|  currentMax=A[0]                   1
+|  currentMax=A [0]                   1
 |  for all i=1..n-1 do               n+(n-1)
 |  |  if A[i]>currentMax then        2(n-1)
 |  |     currentMax=A[i]             n-1
@@ -116,8 +116,31 @@ Example：
 Problems in computer science
  1.some have polynomial worst-case performance 多项式级(e.g. n^2)
  2.some have exponential worst-case performance 指数级(e.g. 2^n)
-10.Generate and Test
-Remain here.
+10.Generate and Test Algorithms
+在：
+ 1.容易测试一个statement是不是合格的solution
+ 2.容易生成一个new statement
+的情境下generate and test 策略就可以派上用场了。
+
+  example 1. checking whether an integer is prime.
+isPrime(n):
+|  Input  natural number n
+|  Output true if n prime, false otherwise
+|
+|  for all i=2..n-1 do      // generate
+|  |  if n mod i = 0 then   // test
+|  |     return false       // i is a divisor => n is not prime
+|  |  end if
+|  end for
+|  return true              // no divisor => n is prime
+Complexity of isPrime is O(n)
+
+我个人更喜欢把这种case理解成：返回值是boolean的函数，通过所有case是一个state，而fail掉任意一个case是另一个state.
+
+
+
+
+
 Extera:generic泛型
 pre-knowledge:
 pointer to function
