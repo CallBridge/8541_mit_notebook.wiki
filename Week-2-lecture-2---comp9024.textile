@@ -137,7 +137,10 @@ Complexity of isPrime is O(n)
 
 我个人更喜欢把这种case理解成：返回值是boolean的函数，通过所有case是一个state，而fail掉任意一个case是另一个state.
 
-
+最后一个例子：subSet Sum
+Input: a set of integers, a target value to achieve
+Output: The first/ All subset that sum equal to target.
+实现：个人认为dictionary最佳。
 
 
 
