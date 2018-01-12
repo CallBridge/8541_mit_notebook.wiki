@@ -65,7 +65,6 @@ Graph 分为 directed graph 和 undirected graph.<br>
 e.g.<br>
 ![question](https://cgi.cse.unsw.edu.au/~cs9024/18x1/probs/prob03a/Pic/graph3.png)<br>
 Solution:<br>
-![solution](https://cgi.cse.unsw.edu.au/~cs9024/18x1/probs/prob03a/Pic/graph-reps.png)<br>
-这就是典型的list，.->1->2是 0 对应的1和2.<br>
-
-<br><br><br><br><br><br><br><br><br><br><br><br><br>
+![solution](https://cgi.cse.unsw.edu.au/~cs9024/18x1/probs/prob03a/Pic/graph-reps.png)![repr](https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week03a/Pic/graph-array-edges-rep.png)<br>
+用edge所形成的数组形式来表示<br>
+<br><br><br><br><br><br><br><br><br><br><br><br>
