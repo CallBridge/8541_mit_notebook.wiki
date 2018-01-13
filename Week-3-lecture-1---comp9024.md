@@ -18,6 +18,7 @@ Graph algorithms are generally more complex than tree/list ones:<br>Graph比Tree
  4.algorithm complexity depends on connection complexity<br>节点间相互的复杂度决定了算法的复杂度<br>
 2.Properties of Graph<br>
 Terminology: |V| and |E| (cardinality) normally written just as V and E.<br>
+If vertice v and w are **adjacent**, edge e can be **incident** on Both v and w.
 Vertices 和 edges的个数写作 V, E.<br>
 A graph with V vertices has at most V(V-1)/2 edges.<br>
 The ratio E/V is very considerably.这决定了graph的复杂程度，也是vertices之间的联系紧密程度<br>
@@ -58,6 +59,12 @@ Graph Representation<br>
 ![p1](https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week03a/Pic/graph-array-edges.png)<br>
 Graph 分为 directed graph 和 undirected graph.<br>
 这在表示中会有区别，undirected graph里，A->B和B->A是一样的，但directed graph 则不然。<br>
+另一个区别是undirected graph没有self-loops但directed graph 可能有<br>
+另外的一些Graph分类<br>
+weighted graph<br>
+边长有相关权重，一般常见于一些road map<br>
+multi-graph<br>
+允许vertices之间的多联系,比如有些Graph允许A->B,B->A同时存在，有些为了表示4车道允许4个edge同时存在<br>
 ![matrix](https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week03a/Pic/adjmatrix.png)<br>
 以上是graph的Adjacent Matrix表示<br>
 另一种表示法是adjacent list表示<br>
@@ -67,4 +74,14 @@ e.g.<br>
 Solution:<br>
 ![solution](https://cgi.cse.unsw.edu.au/~cs9024/18x1/probs/prob03a/Pic/graph-reps.png)![repr](https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week03a/Pic/graph-array-edges-rep.png)<br>
 用edge所形成的数组形式来表示<br>
-<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br>
+
+***<br>
+Keywords:
+1.connection complexity(dense/spare)<br>
+dense=>time costly<br>
+2.adjacent/incident<br>
+3.Spanning Tree/Hamilton Path<br>
+Spanning Tree shall contain all vertice as a tree.<br>
+Hamilton Path shall goes through all vertices exactly once.<br>
+4.Dec 11 lecture recording的2.35.00有对insert, new, delete的pseudocode的讲解，有兴趣可以highlight
