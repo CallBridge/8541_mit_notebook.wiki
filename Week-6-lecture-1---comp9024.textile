@@ -1,0 +1,9 @@
+1.Binary Search Tree?
+What's the fastest data structure? Binary Search Tree.
+比如说我们有n个数据，用sorted list，复杂度是o(n).
+而用sorted array二分法操作，复杂度是o(log n)
+这和用binary search tree是一样的
+在bst里，每个level会compare一次，最坏的结果是所有的元素都形成一个level（ordered list）
+对于n个数据的tree，怎么找到他的depth？
+最坏的depth是n,即一个LinkedList
+对于一个已知(结构)的binary search tree，他的最坏的search 次数是k次，其中k从a0到an的等比和是数据总数n.
