@@ -16,7 +16,7 @@ Graph algorithms are generally more complex than tree/list ones:<br>Graph比Tree
  2.graphs may contain cycles<br>环存在的可能性<br>
  3.concrete erpresentation is less obvious<br>构造结构更不明显<br>
  4.algorithm complexity depends on connection complexity<br>节点间相互的复杂度决定了算法的复杂度<br>
-2.Properties of Graph<br>
+2.Graph Terminology<br>
 Terminology: |V| and |E| (cardinality) normally written just as V and E.<br>
 If vertice v and w are **adjacent**, edge e can be **incident** on Both v and w.
 Vertices 和 edges的个数写作 V, E.<br>
@@ -74,7 +74,17 @@ e.g.<br>
 Solution:<br>
 ![solution](https://cgi.cse.unsw.edu.au/~cs9024/18x1/probs/prob03a/Pic/graph-reps.png)![repr](https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week03a/Pic/graph-array-edges-rep.png)<br>
 用edge所形成的数组形式来表示<br>
-<br><br><br><br><br><br><br><br><br><br><br>
+3.Graph Representations<br>
+4.Cost Analysis<br>
+5.Adjacent Matrix Representation<br>
+6.Adjacent List Representation<br>
+7.Comparison of Graph Representations<br>
+8.Graph ADT<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 ***<br>
 Keywords:
