@@ -1,3 +1,6 @@
+Graph, as a ADT, represent the relationship between nodes.<br>
+A notable feature is: some graph traversal can be easily over o(n^2), and some can be NP hard problem(r.g. time scheduling)<br>
+
 1.Graph<br>
 A graph G = (V, E)<br>
   1.V is a set of vertices<br>
@@ -75,13 +78,67 @@ Solution:<br>
 ![solution](https://cgi.cse.unsw.edu.au/~cs9024/18x1/probs/prob03a/Pic/graph-reps.png)![repr](https://www.cse.unsw.edu.au/~cs9024/18x1/slides/week03a/Pic/graph-array-edges-rep.png)<br>
 用edge所形成的数组形式来表示<br>
 3.Graph Representations<br>
+这部分略过，初学的时候我自己简单地照着伪代码写了一遍graph ADT，也认为动笔动脑比听老师谈笑风生不知道高到哪里去了...<br>
 4.Cost Analysis<br>
+storage cost:o(E)这个实际上这么写我认为不行，消耗的又不是时间而是内存<br>
+Cost of operations:<br>
+initialisation: o(1)<br>
+insertion: o(E) insert要搞明白它是不是已经存在了，所以要把当前已有的所有节点扫一遍，看有没有存在，然后insert边 <br>
+deletion: o(E) delete需要扫出所有edge并且删除，因而所有的当前节点都要扫一遍<br>
 5.Adjacent Matrix Representation<br>
+就是一个table,通过vertex做下标。<br>
+规律：<br>
+undirected graph里所有vertexA到vertexA的edge都为0，并且上三角(right top)和下三角(left bottom)是重复的<br>
+directed graph自身到自身不一定为0，即可以有自环，并且上三角和下三角不一定相同<br>
+features and advantages：<br>
+通常用二维数组表示<br>
+可以表示graph,di-graph, weighted graph<br>
+不大节约空间memory ineffecient<br> 
 6.Adjacent List Representation<br>
-7.Comparison of Graph Representations<br>
-8.Graph ADT<br>
+还是一个链表的数组，每个下标还是代表一个vertex,但下标作为pointer指向的是这个node所指向的vertex。<br>
+这样会省空间一些，但不能表示weighted graph。<br>
+缺点是这样的graph，一个graph和他的同素异构体在表示上可以千差万别，实际上是一个graph<br>
 <br>
+7.Graph ADT<br>
+Adjacent Matrix Repr<br>
+typedef struct GraphRep {<br>
+   int  **edges; // adjacency matrix<br>
+   int    nV;    // #vertices<br>
+   int    nE;    // #edges<br>
+} GraphRep;<br>
 <br>
+initialise 细节：<br>
+malloc graph的所需空间<br>
+malloc edges的空间（pointers, 取决于vertices）<br>
+calloc 一维数组空间(calloc 比 malloc多了一个初始化内存的步骤，因此int val初始值全部设为0)<br>
+<br>
+Adjacent List Repr<br>
+typedef struct GraphRep {<br>
+   Node **edges;  // array of lists<br>
+   int    nV;     // #vertices<br>
+   int    nE;     // #edges<br>
+} GraphRep;<br>
+<br>
+typedef struct Node {<br>
+   Vertex       v;<br>
+   struct Node *next; <br>
+} Node;<br>
+<br>
+Graph newGraph(int V) {<br>
+   assert(V >= 0);<br>
+   int i;<br>
+<br>
+   Graph g = malloc(sizeof(GraphRep));     assert(g != NULL);<br>
+   g->nV = V;  g->nE = 0;<br>
+<br>
+   // allocate memory for array of lists<br>
+   g->edges = malloc(V * sizeof(Node *));  assert(g->edges != NULL);<br>
+   for (i = 0; i < V; i++)<br>
+      g->edges[i] = NULL;<br>
+<br>
+   return g;<br>
+}<br><br>
+
 <br>
 <br>
 <br>
@@ -93,5 +150,8 @@ dense=>time costly<br>
 2.adjacent/incident<br>
 3.Spanning Tree/Hamilton Path<br>
 Spanning Tree shall contain all vertice as a tree.<br>
+**minimal spanning tree**接下来的课程会讨论到，这是一个很有用的概念，可以解决一些问题<br>
+比如：我要在一个区域的所有城市之间修路，怎样修可以让他们都联通道路，而修建最短的里程？<br>
+另一个例子：email收发，会被分割为无数的小的数据包，在记录了地址，归属等地址信息后在世界范围内发送，一个悉尼到悉尼的邮件，也许会经过中国，美国或者印度，路径并不重要，因为绕路并不会让非常快的mail系统有显而易见的延迟，我们只关心能不能到，这也是一个spanning tree的情况<br>
+Spanning forest 是non-connected graph 里的多个spanning tree的统称<br>
 Hamilton Path shall goes through all vertices exactly once.<br>
-4.Dec 11 lecture recording的2.35.00有对insert, new, delete的pseudocode的讲解，有兴趣可以highlight
