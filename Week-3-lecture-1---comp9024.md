@@ -100,13 +100,24 @@ features and advantages：<br>
 缺点是这样的graph，一个graph和他的同素异构体在表示上可以千差万别，实际上是一个graph<br>
 <br>
 7.Graph ADT<br>
-Adjacent Matrix Repr<br>
-typedef struct GraphRep {<br>
-   int  **edges; // adjacency matrix<br>
-   int    nV;    // #vertices<br>
-   int    nE;    // #edges<br>
-} GraphRep;<br>
+Graph ADT interface graph.h<br>
 <br>
+// graph representation is hidden<br>
+typedef struct GraphRep *Graph;<br>
+<br>
+// vertices denoted by integers 0..N-1<br>
+typedef int Vertex;<br>
+<br>
+// edges are pairs of vertices (end-points)<br>
+typedef struct Edge { Vertex v; Vertex w; } Edge;<br>
+<br>
+// operations on graphs<br>
+Graph newGraph(int V);                 // new graph with V vertices<br>
+void  insertEdge(Graph, Edge);<br>
+void  removeEdge(Graph, Edge);<br>
+bool  adjacent(Graph, Vertex, Vertex); /* is there an edge<br>
+                                          between two vertices */<br>
+void  freeGraph(Graph);<br>
 initialise 细节：<br>
 malloc graph的所需空间<br>
 malloc edges的空间（pointers, 取决于vertices）<br>
