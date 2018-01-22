@@ -16,5 +16,8 @@ stream: as an FILE object
 return NULL is an error occurred.
 3.int fscanf(FILE *stream, const char *format, ...)
 Return number of input items
-4.fprintf
-
+4.int strcmp(const char *str1, const char *str2) in <string.h>
+compare str1 and str2
+compare rule: from first character to last
+5.strtok
+6.char *strcpy(char *dest, const char *src)
