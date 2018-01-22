@@ -1,0 +1,8 @@
+1.fopen
+
+2.fgets
+
+3.fscanf
+
+4.fprintf
+
