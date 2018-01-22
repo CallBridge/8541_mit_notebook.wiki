@@ -1,8 +1,20 @@
-1.fopen
-
-2.fgets
-
-3.fscanf
-
+1.FILE *fopen(const char *filename, const char *mode)
+读取文件并转化为Stream.
+filename should be full name like "adb.text"
+and mode should be unix permission mode.
+e.g.
+r for read only
+r+ for read & write
+w for write
+a for append-writing
+Return NULL if an error occurred.
+2.char *fgets(char *str, int n, FILE *stream)
+按行读取.
+str: pointer to a string [where to store stream].
+n: the maximum character to be read.
+stream: as an FILE object
+return NULL is an error occurred.
+3.int fscanf(FILE *stream, const char *format, ...)
+Return number of input items
 4.fprintf
 
