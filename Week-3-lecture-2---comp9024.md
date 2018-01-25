@@ -183,3 +183,22 @@ end for<br>
 3.Algorithm analysis<br>
 ![pagerank](https://en.wikipedia.org/wiki/File:PageRanks-Example.svg)<br>
 所以上文说的related page是有一个outgoing link(从currentpage指向relatedpage)的边，而unrelated page则可以是任意一个entire web中的page.<br>
+上文提到的0.85的概率也可能是其他合法概率值，他是一个阻尼系数damping factor.<br>
+1.rank值传导<br>
+page B->page C是page B唯一的向外边，也就是说page B 的 outgoing degree = 1;<br>
+So we have:<br>
+`
+PR(C)=PR(B)/1
+`
+同理<br>
+`
+PR(B)=PR(C)/1 + PR(D)/2 + PR(E)/3 + PR(F)/2 + [PR(...)/2]*3
+`
+即：每条outbound link的机会被视为均等的<br>
+The PageRank computations require several passes, called "iterations", through the collection to adjust approximate PageRank values to more closely reflect the theoretical true value.<br>
+取值的多次传导，其传导次数叫做iterations，让pagerank更接近于真实情况.<br>
+在这样传导下，我们还需要考虑damping factor<br>
+2.damping factor<br>
+参考damping factor在Wikipedia的两个formula.<br>
+两个公式是一个公式，只不过前者是概率表达，后者是每个page初始值看做1的表达.<br>
+着重参考wikipedia的computation->iterative
