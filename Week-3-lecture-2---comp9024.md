@@ -160,3 +160,26 @@ end for<br>
 random这个85%的随机选择分支，是模拟一个用户在当前页面打开一个新链接,25%是用户打开一个和当前页面完全无关的链接。<br>
 [Page Rank](https://en.wikipedia.org/wiki/PageRank)<br>
 1:40:00 Jan 8.<br>
+Page Rank is aimed at determining a page is important or not.<br>
+Firstly, regard pages as vertices and hyperlinks as di-edges between vertices, the whole web page network becomes graph therefore.<br>
+Secondly, assume there is a probability of user open a new page related in current page, as 0.85, and the rest probability aimed at open new pages unrelated to current page.<br>
+So we have:<br>
+`<br>
+curr=random page, prev=null<br>
+for a long time do<br>
+|  if curr not in array ranked[] then<br>
+|     rank[curr]=0<br>
+|  end if<br>
+|  rank[curr]=rank[curr]+1<br>
+|  if random(0,100)<85 then            // with 85% chance ...<br>
+|     prev=curr<br>
+|     curr=choose hyperlink from curr  // ... crawl on<br>
+|  else<br>
+|     curr=random page                 // avoid getting stuck<br>
+|     prev=null<br>
+|  end if<br>
+end for<br>
+`<br>
+3.Algorithm analysis<br>
+![pagerank](https://en.wikipedia.org/wiki/File:PageRanks-Example.svg)<br>
+所以上文说的related page是有一个outgoing link(从currentpage指向relatedpage)的边，而unrelated page则可以是任意一个entire web中的page.<br>
