@@ -22,3 +22,5 @@ compare rule: from first character to last
 5.strtok
 6.char *strcpy(char *dest, const char *src)
 这不是deep copy
+7.int fprintf(FILE *stream, const char *format, ...)
+stream: a FILE object
