@@ -26,3 +26,5 @@ compare rule: from first character to last
 stream: a FILE object
 8.char *strcat(char *dest, const char *src)
 dest变为destsrc
+9.int fscanf(FILE *stream, const char *format, ...)
+和fprintf一样，只需要加一个filepointer即可简单使用
