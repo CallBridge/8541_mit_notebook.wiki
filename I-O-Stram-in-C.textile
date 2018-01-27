@@ -24,3 +24,5 @@ compare rule: from first character to last
 这不是deep copy
 7.int fprintf(FILE *stream, const char *format, ...)
 stream: a FILE object
+8.char *strcat(char *dest, const char *src)
+dest变为destsrc
