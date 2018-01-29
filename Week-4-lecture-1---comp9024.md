@@ -5,11 +5,11 @@ Keyword: minimal spanning tree/<br>
 ...It's a minimal spanning tree problem.<br>
 ..cheapest way to get from A to B?<br>
 ...shortest path problem<br>
-`<br>
-typedef struct Edge{<br>
-   Vertex v;<br>
-   Vertex w;<br>
-   int weight;<br>
-}Edge;<br>
+`
+typedef struct Edge{
+   Vertex v;
+   Vertex w;
+   int weight;
+}Edge;
 `<br>
 Minimal spanning Tree: the shortest, connected, acyclic tree.<br>
