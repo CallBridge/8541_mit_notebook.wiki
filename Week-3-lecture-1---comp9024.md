@@ -122,6 +122,8 @@ initialise 细节：<br>
 malloc graph的所需空间<br>
 malloc edges的空间（pointers, 取决于vertices）<br>
 calloc 一维数组空间(calloc 比 malloc多了一个初始化内存的步骤，因此int val初始值全部设为0)**这个操作是Matrix会有的**<br>
+calloc 具体用法：<br>
+calloc(num_of_items,sizeof_items);<br>
 <br>
 Adjacent List Repr<br>
 typedef struct GraphRep {<br>
